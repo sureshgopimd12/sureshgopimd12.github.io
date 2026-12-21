@@ -11,7 +11,59 @@ for (const id of ['theme', 'motion']) {
   } catch {}
 }
 
+const consentBanner = document.getElementById('consent');
+let consent = null;
+try { consent = localStorage.getItem('consent'); } catch {}
+
+const loadAnalytics = () => {
+  gtag('consent', 'update', { analytics_storage: 'granted' });
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MLWBRM6C';
+  document.head.append(script);
+};
+
+const removeAnalyticsCookies = () => {
+  for (const cookie of document.cookie.split('; ')) {
+    const name = cookie.split('=')[0];
+    if (!name.startsWith('_ga')) continue;
+    for (const domain of ['', `; domain=${location.hostname}`]) {
+      document.cookie = `${name}=; path=/; max-age=0${domain}`;
+    }
+  }
+};
+
+if (consent === 'granted') loadAnalytics();
+consentBanner.hidden = consent === 'granted' || consent === 'denied';
+
 document.addEventListener('DOMContentLoaded', () => {
+  const settings = document.getElementById('consent-settings');
+  let returnTo = document.getElementById('main');
+  settings.hidden = false;
+
+  settings.addEventListener('click', () => {
+    returnTo = settings;
+    consentBanner.hidden = false;
+    consentBanner.querySelector('button').focus();
+  });
+
+  consentBanner.addEventListener('click', (event) => {
+    const choice = event.target.dataset.consent;
+    if (!choice) return;
+    const previous = consent;
+    consent = choice;
+    try { localStorage.setItem('consent', choice); } catch {}
+    consentBanner.hidden = true;
+    returnTo.focus({ preventScroll: true });
+    if (choice === 'granted' && previous !== 'granted') loadAnalytics();
+    if (choice === 'denied' && previous === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'denied' });
+      removeAnalyticsCookies();
+      location.reload();
+    }
+  });
+
   const links = [...document.querySelectorAll('.nav a')];
   const track = document.querySelector('.track');
   const nameOf = (id) => id.replace('at-', '');

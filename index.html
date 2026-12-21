@@ -7,10 +7,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
     gtag('js', new Date());
-    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLWBRM6C"></script>
   <title>Suresh Gopi Surendran - Senior full-stack and AI engineer</title>
   <meta name="description" content="Suresh Gopi Surendran is a senior full-stack and AI engineer in Chennai, India, building ERP, CRM and e-commerce applications, chatbots and automation with Laravel, Node.js and Magento.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -21,6 +20,15 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <section class="consent" id="consent" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Can I count your visit?</h2>
+    <p>If you accept, Google Analytics uses cookies to show me how many people visit and what they look at.</p>
+    <div class="consent__choices">
+      <button class="button" type="button" data-consent="denied">Decline</button>
+      <button class="button" type="button" data-consent="granted">Accept</button>
+    </div>
+  </section>
 
   <header class="dock">
     <nav class="nav nav--slide" aria-label="Main"><a class="to-home" href="#at-home">Home</a><a class="to-about" href="#at-about">About</a><a class="to-skills" href="#at-skills">Skills</a><a class="to-work" href="#at-work">Work</a><a class="to-career" href="#at-career">Career</a><a class="to-contact" href="#at-contact">Contact</a></nav>
@@ -194,7 +202,7 @@
           <a href="https://www.linkedin.com/in/suresh-gopi-surendran-a626211a4/">LinkedIn profile</a>
         </p>
         <p><a class="button" href="mailto:sureshgopimd12@gmail.com">Say hello</a></p>
-        <p class="contact__end">&copy; 2026 Suresh Gopi Surendran</p>
+        <p class="contact__end">&copy; 2026 Suresh Gopi Surendran <button class="consent-settings" id="consent-settings" type="button" hidden>Cookie settings</button></p>
       </section>
 
       </div>

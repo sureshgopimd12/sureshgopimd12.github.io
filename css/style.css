@@ -179,8 +179,16 @@ h1 { font-size: clamp(2.25rem, min(4.6vw, 8vh), 4rem); }
 .contact::after { width: 27.6rem; height: 27.6rem; right: -7.8rem; border: 5px dotted var(--mint); border-radius: 6rem; translate: 0 -55%; rotate: 12deg; }
 .contact__links { display: grid; justify-items: start; gap: 0.6rem; font: 400 clamp(1.2rem, 2.4vw, 1.75rem)/1.35 Gloock, Georgia, serif; }
 .contact__links a { overflow-wrap: anywhere; text-decoration-color: var(--title); }
-.contact__end { color: var(--muted); font-size: 0.9375rem; }
+.contact__end { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; color: var(--muted); font-size: 0.9375rem; }
 .button { display: inline-block; padding: 0.7rem 2.2rem; border-radius: 3rem; background: var(--title); color: var(--on-title); font-size: 1.1875rem; font-weight: 700; text-decoration: none; }
+
+.consent { position: fixed; right: 1.5rem; bottom: 6rem; z-index: 3; width: min(25rem, calc(100% - 1.25rem)); max-height: calc(100vh - 7rem); overflow: auto; padding: 1.25rem 1.5rem 1.5rem; border: 2px solid var(--title); border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow); }
+.consent[hidden] { display: none; }
+.consent h2 { font-size: 1.5rem; text-shadow: none; }
+.consent p { margin: 0.6rem 0 1rem; font-size: 1rem; line-height: 1.5; }
+.consent__choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.consent .button { padding: 0.6rem 1rem; border: 0; font-family: inherit; font-size: 1.0625rem; cursor: pointer; }
+.consent-settings { padding: 0.35rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
 .dock { position: fixed; right: 0; bottom: 1.5rem; left: 0; z-index: 2; display: flex; justify-content: center; gap: 0.75rem; pointer-events: none; }
 .nav { display: flex; border-radius: 3rem; background: var(--dock); pointer-events: auto; }
@@ -210,6 +218,7 @@ h1 { font-size: clamp(2.25rem, min(4.6vw, 8vh), 4rem); }
   .loop--tall { display: block; max-width: min(24rem, 66vh); }
   .work__grid { grid-template-columns: 1fr; }
   .career li, .toolbox dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .consent { right: 0.625rem; bottom: 4.75rem; padding: 1rem 1.1rem 1.1rem; }
   .nav { bottom: 0.75rem; width: calc(100% - 1.25rem); padding: 0.3rem; }
   .nav a { flex: 1 1 auto; padding: 0.75rem 0; font-size: 0.875rem; text-align: center; }
 }
