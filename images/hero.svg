@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fb0ff"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient>
+    <clipPath id="win"><rect x="110" y="30" width="420" height="330" rx="8"/></clipPath>
+  </defs>
+  <!-- window -->
+  <rect x="96" y="16" width="448" height="358" rx="14" fill="#fff"/>
+  <g clip-path="url(#win)">
+    <rect x="110" y="30" width="420" height="330" fill="url(#sky)"/>
+    <circle cx="420" cy="135" r="42" fill="#fff6e8"/>
+    <path d="M110 250q90-90 190-25t230-35v170H110z" fill="#9aaaf0"/>
+    <path d="M110 300q120-75 230-20t190-30v110H110z" fill="#5f76e0"/>
+  </g>
+  <path d="M320 30v330M110 180h420" stroke="#fff" stroke-width="12"/>
+  <!-- desk -->
+  <rect y="430" width="640" height="90" fill="#e9ecff"/>
+  <rect y="430" width="640" height="14" fill="#fff"/>
+  <!-- laptop -->
+  <path d="M170 438h330l-8-12H178z" fill="#0b1452"/>
+  <rect x="196" y="232" width="278" height="188" rx="12" fill="#14172b"/>
+  <rect x="208" y="244" width="254" height="164" rx="4" fill="#fff"/>
+  <path d="M208 248a4 4 0 0 1 4-4h246a4 4 0 0 1 4 4v66H208z" fill="#ffb59a"/>
+  <path d="M224 266h96M224 286h62" stroke="#14172b" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="412" cy="280" r="20" fill="#fff"/>
+  <g fill="#cdd6ff"><rect x="224" y="328" width="66" height="64" rx="4"/><rect x="302" y="328" width="66" height="64" rx="4"/><rect x="380" y="328" width="66" height="64" rx="4"/></g>
+  <rect x="160" y="420" width="350" height="14" rx="7" fill="#c3ccf5"/>
+  <!-- mug -->
+  <path d="M575 380h14a17 17 0 0 1 0 34h-14" fill="none" stroke="#ff9b78" stroke-width="10"/>
+  <path d="M526 366h54v54a14 14 0 0 1-14 14h-26a14 14 0 0 1-14-14z" fill="#ffb59a"/>
+  <path d="M564 366h16v54a14 14 0 0 1-14 14h-10q8-4 8-14z" fill="#ff9b78"/>
+  <!-- plant -->
+  <g fill="#0d6b57"><path d="M84 360Q20 320 18 230q66 30 66 130z"/><path d="M84 360q-22-90 14-172 44 84-14 172z" fill="#17907a"/><path d="M86 360q4-90 66-112 4 80-66 112z"/></g>
+  <path d="M44 352h84l-10 82H54z" fill="#fff"/><path d="M104 352h24l-10 82h-22z" fill="#c3ccf5"/>
+</svg>
