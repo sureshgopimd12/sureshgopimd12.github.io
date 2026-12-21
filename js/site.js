@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nameOf = (id) => id.replace('at-', '');
   const isSideways = () => getComputedStyle(document.querySelector('.stops')).display !== 'none';
 
-  for (const link of links) {
+  for (const link of document.querySelectorAll('.nav a, .home__actions a[href^="#"]')) {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
