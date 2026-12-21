@@ -69,17 +69,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const nameOf = (id) => id.replace('at-', '');
   const isSideways = () => getComputedStyle(document.querySelector('.stops')).display !== 'none';
 
+  const showSection = (name, options) => {
+    document.getElementById(isSideways() ? `at-${name}` : name).scrollIntoView(options);
+  };
+
   for (const link of document.querySelectorAll('.nav a, .home__actions a[href^="#"]')) {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      history.pushState(null, '', link.hash);
-      document.querySelector(link.hash).scrollIntoView();
-      const heading = document.getElementById(nameOf(link.hash.slice(1))).querySelector('h1, h2');
+      const name = nameOf(link.hash.slice(1));
+      history.pushState(null, '', `#${name}`);
+      showSection(name);
+      const heading = document.getElementById(name).querySelector('h1, h2');
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     });
   }
+
+  addEventListener('load', () => {
+    const name = nameOf(location.hash.slice(1));
+    const isNewVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    if (isNewVisit && document.getElementById(`at-${name}`)) showSection(name, { behavior: 'instant' });
+  });
+
+  addEventListener('wheel', (event) => {
+    if (!isSideways() || event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    scrollBy({ top: event.deltaX, behavior: 'instant' });
+  }, { passive: true });
+
+  addEventListener('keydown', (event) => {
+    const direction = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!direction || !isSideways() || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const step = document.getElementById('at-home').offsetHeight;
+    const position = scrollY / step;
+    const next = direction > 0 ? Math.floor(position + 0.05) + 1 : Math.ceil(position - 0.05) - 1;
+    scrollTo({ top: next * step });
+  });
 
   track.addEventListener('focusin', (event) => {
     if (event.target.matches('h1, h2') || !isSideways()) return;
